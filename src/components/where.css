@@ -50,3 +50,5 @@
   .chat-row-2 { padding-left: 0; }
   .chat-replies .btn { flex: 1 1 auto; }
 }
+.btn-hi { gap: 8px; }
+.btn-hi .wa { flex: none; }

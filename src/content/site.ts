@@ -9,6 +9,8 @@ export const site = {
   bookCall: 'https://cal.com/fabrice-iduhire',
   resume: '', // e.g. '/resume.pdf' (put the file in the /public folder)
   linkedin: '', // e.g. 'https://www.linkedin.com/in/your-name'
+  whatsapp: '250784661878', // country code + number, digits only
+  whatsappHello: 'Hi Fabrice! I just saw your portfolio and wanted to say hi 👋',
 };
 
 export const mailto = `mailto:${site.email}`;
@@ -19,6 +21,6 @@ export const links = {
   resume: site.resume || mail('Could you send me your resume?'),
   linkedin: site.linkedin || 'https://www.linkedin.com/search/results/all/?keywords=Fabrice%20Iduhire',
   email: mailto,
-  hi: mail('Just saying hi 👋'),
+  hi: site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappHello)}` : mail('Just saying hi 👋'),
 };
 export const isExternal = (href: string) => /^https?:/.test(href);

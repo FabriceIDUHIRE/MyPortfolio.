@@ -8,6 +8,16 @@ import './where.css';
 
 type Sign = { label: string; sub: string; to: string; dir: 'r' | 'l'; bg: string; fg: string; external?: boolean };
 
+function HiButton() {
+  const wa = isExternal(links.hi);
+  return (
+    <a className="btn btn-ghost btn-hi" href={links.hi} target={wa ? '_blank' : undefined} rel="noreferrer" aria-label={wa ? 'Just saying hi, on WhatsApp' : 'Just saying hi'}>
+      {wa && <svg className="wa" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="#25D366" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z"/><path fill="#fff" d="M9.1 7.4c-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.9 4.5 3.9 2.2.9 2.7.7 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3-1.7-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.3-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.3-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.7-1.9z"/></svg>}
+      Just saying hi
+    </a>
+  );
+}
+
 export default function WhereToNext() {
   const mobile = useIsMobile();
   const all: Sign[] = [
@@ -85,11 +95,11 @@ export default function WhereToNext() {
               <>
                 <a className="btn btn-dark" href={links.book} target={isExternal(links.book) ? '_blank' : undefined} rel="noreferrer">Book a call  ↗</a>
                 <a className="btn btn-lilac" href={links.email}>Email me  →</a>
-                <a className="btn btn-ghost" href={links.hi}>Just saying hi</a>
+                <HiButton />
               </>
             ) : (
               <>
-                <a className="btn btn-ghost" href={links.hi}>Just saying hi</a>
+                <HiButton />
                 <a className="btn btn-lilac" href={links.email}>Email me  →</a>
                 <a className="btn btn-dark" href={links.book} target={isExternal(links.book) ? '_blank' : undefined} rel="noreferrer">Book a call  ↗</a>
               </>
