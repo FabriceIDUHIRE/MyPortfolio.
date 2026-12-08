@@ -21,6 +21,6 @@ export const links = {
   resume: site.resume || mail('Could you send me your resume?'),
   linkedin: site.linkedin || 'https://www.linkedin.com/search/results/all/?keywords=Fabrice%20Iduhire',
   email: mailto,
-  hi: site.whatsapp ? `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(site.whatsappHello)}` : mail('Just saying hi 👋'),
+  hi: site.whatsapp ? `https://api.whatsapp.com/send?phone=${site.whatsapp}&text=${encodeURIComponent(site.whatsappHello)}` : mail('Just saying hi 👋'),
 };
 export const isExternal = (href: string) => /^https?:/.test(href);
